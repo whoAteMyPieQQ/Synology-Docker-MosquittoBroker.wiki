@@ -56,15 +56,21 @@ As you can see the log file is empty, fresh.
 <p align="center" width="100%"><img width="70%" src="https://github.com/whoAteMyPieQQ/Synology-Docker-MosquittoBroker/assets/135483065/5accfaf2-b03d-4a70-9b10-6659492721c4"></p>
 
 
-11. When prompted for Network setup, choose [Use the same network as Docker Host]. Click Next. 
+> When prompted for Network setup, choose [Use the same network as Docker Host]. Click Next. 
+
+<p align="center" width="100%"><img width="70%" src="https://github.com/whoAteMyPieQQ/Synology-Docker-MosquittoBroker/assets/135483065/5ac60569-2426-4859-8b02-db43643f34c5"></p>
+
 
 	FYI, mosquitto default port is 1883.
 
-12. Change [Container Name] to your preference. For this demo, we will call it [mosquitto-demo].
+> Change [Container Name] to your preference. For this demo, we will call it [mosquitto-demo].
 
-13. Some people prefer checking [Enable auto-restart]. Enable this based on your preference. I will leave it off. As I would want to know if mosquitto server crashes. 
+<p align="center" width="100%"><img width="70%" src="https://github.com/whoAteMyPieQQ/Synology-Docker-MosquittoBroker/assets/135483065/c031640c-e7f5-4954-8d8b-d16a3d734b8e"></p>
 
-14. Go into [Advanced Settings], under [Environment] tab. Add a new variable and the following value
+
+> Some people prefer checking [Enable auto-restart]. Enable this based on your preference. I will leave it off. As I would want to know if mosquitto server crashes. 
+
+> Go into [Advanced Settings], under [Environment] tab. Add a new variable and the following value
 
 Variable: TZ
 Value: Pacific/Auckland
@@ -72,38 +78,42 @@ Value: Pacific/Auckland
 Find your city's TZ using wiki
 https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#AUCKLAND
 
-15. Click Save
+<p align="center" width="100%"><img width="70%" src="https://github.com/whoAteMyPieQQ/Synology-Docker-MosquittoBroker/assets/135483065/04012e54-4a04-45da-bfb2-d6f243a79a55"></p>
 
-16. Back in [General Settings], click Next
+> Click Save
 
-17. Add a new folder 
+> Back in [General Settings], click Next
+
+> Add a new folder 
 
 	Folder: docker/mosquitto-demo/config
 
 	Mount path: /mosquitto/config
 
-18. Add a new file
+> Add a new file
 
 	File: docker/mosquitto-demo/log/mosquitto.log
 
 	Mount path: /mosquitto/log/mosquitto.log
 
 
+<p align="center" width="100%"><img width="70%" src="https://github.com/whoAteMyPieQQ/Synology-Docker-MosquittoBroker/assets/135483065/ce97d508-e7da-4895-8f18-145e953fc1d7"></p>
+
 FYI, the mount path is preset in mosquitto, thus needs to be exactly this.
 
-19. Click Next.
+> Click Next.
 
-20. Check if you want the instance to run immediately. Click Done.
+> Check if you want the instance to run immediately. Click Done.
 
-21. Back in Docker. Go into Contianer tab. Check if your mosquitto-demo instance is running. 
+> Back in Docker. Go into Contianer tab. Check if your mosquitto-demo instance is running. 
 
-22. Select your mosquitto-demo instance and click Details.
+> Select your mosquitto-demo instance and click Details.
 
-23. Check the [Log] tab, it should be empty.
+> Check the [Log] tab, it should be empty.
 
-24. Using Windows Explorer, navigate to your Synology nas. 
+> Using Windows Explorer, navigate to your Synology nas. 
 
-25. Get into Docker > mosquitto-demo > log > mosquitto.log
+> Get into Docker > mosquitto-demo > log > mosquitto.log
 
 By default Docker folder isnt shared on the network. You may need to share the folder if you wish to do this validation. Not compulsory.
 
@@ -117,25 +127,25 @@ Look through the log. A clean correct log should look like something below.
 
 If see an entry with the following [Starting in local only mode. Connections will only be possible from clients running on this machine]. This mean the instance have not read the conf file correctly. Double check the mounting path or ensure the conf file exist. 
 
-26. Google [MQTTX]. Go on there main page and download their desktop client app. Install and run the app.
+> Google [MQTTX]. Go on there main page and download their desktop client app. Install and run the app.
 
 We will simulate messages being sent between two devices using our mosquitto server on Synology.
 
-27. In MQTTX, click on New Connection. Create a new device with the following info.
+> In MQTTX, click on New Connection. Create a new device with the following info.
 
 Name: Device1
 Host: 10.1.8.3 (protocol can remain as mqtt://)
 
-28. Click Connect
+> Click Connect
 
-29. Create another device by clicking on the [+] button.
+> Create another device by clicking on the [+] button.
 
 Name: Device2
 Host: 10.1.8.3 (protocol can remain as mqtt://)
 
-30. Click Connect
+> Click Connect
 
-31.Under Device2, add New Subscription.
+> Under Device2, add New Subscription.
 
 Topic: SteaknChesePies
 
